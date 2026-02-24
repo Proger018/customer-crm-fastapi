@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}{{ customer.name }} - CRM{% endblock %}
+{% block content %}
+
+<div class="card">
+  <h2>{{ customer.name }}</h2>
+  <p class="small">Created: {{ customer.created_at.strftime("%Y-%m-%d %H:%M") }}</p>
+
+  <div class="actions" style="margin-top:10px;">
+    <span class="badge badge-{{ customer.status }}">{{ customer.status }}</span>
+    <a class="btn" href="/customers/{{ customer.id }}/edit">Edit</a>
+    <form method="post" action="/customers/{{ customer.id }}/delete" onsubmit="return confirm('Delete customer?');">
+      <button class="btn btn-danger" type="submit">Delete</button>
+    </form>
+    <a class="btn" href="/">Back</a>
+  </div>
+
+  <div style="margin-top:14px;">
+    <p><b>Email:</b> {{ customer.email or "-" }}</p>
+    <p><b>Phone:</b> {{ customer.phone or "-" }}</p>
+    <p><b>Notes:</b></p>
+    <p>{{ customer.notes or "-" }}</p>
+  </div>
+</div>
+
+{% endblock %}

@@ -1,0 +1,20 @@
+body { font-family: system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, sans-serif; margin: 0; background: #f5f7fa; color: #1f2937; }
+.nav { background: #111827; color: #fff; padding: 14px 20px; display:flex; justify-content: space-between; align-items:center; }
+.nav a { color:#fff; text-decoration:none; opacity:0.9; margin-left: 14px; }
+.container { max-width: 1100px; margin: 0 auto; padding: 24px; }
+.card { background:#fff; border-radius: 10px; box-shadow: 0 2px 8px rgba(0,0,0,0.07); padding: 18px; margin-bottom: 16px; }
+.grid { display:grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+@media (max-width: 900px){ .grid{ grid-template-columns: 1fr; } }
+.btn { display:inline-block; padding:10px 14px; border-radius: 8px; text-decoration:none; border: 1px solid #e5e7eb; background:#fff; color:#111827; cursor:pointer; }
+.btn-primary { background:#2563eb; color:#fff; border-color:#2563eb; }
+.btn-danger { background:#dc2626; color:#fff; border-color:#dc2626; }
+.table { width: 100%; border-collapse: collapse; }
+.table th, .table td { padding: 10px; border-bottom: 1px solid #e5e7eb; text-align:left; }
+.badge { padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 700; }
+.badge-lead { background:#fde68a; }
+.badge-active { background:#bbf7d0; }
+.badge-lost { background:#fecaca; }
+input, select, textarea { width:100%; padding:10px; border:1px solid #d1d5db; border-radius: 8px; }
+.form-row { display:grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.small { color:#6b7280; font-size: 13px; }
+.actions { display:flex; gap: 8px; flex-wrap: wrap; }

@@ -1,0 +1,78 @@
+{% extends "base.html" %}
+{% block title %}Customers - CRM{% endblock %}
+{% block content %}
+
+<div class="grid">
+  <div class="card">
+    <h2>Dashboard</h2>
+    <p class="small">Schneller Überblick über Statusverteilung.</p>
+    <div class="actions">
+      <span class="badge badge-lead">Lead: {{ stats.lead }}</span>
+      <span class="badge badge-active">Active: {{ stats.active }}</span>
+      <span class="badge badge-lost">Lost: {{ stats.lost }}</span>
+      <span class="badge">Total: {{ stats.total }}</span>
+    </div>
+    <div style="margin-top:12px;">
+      <form method="get" action="/" class="actions">
+        <input name="q" placeholder="Search (name/email/phone)" value="{{ q }}">
+        <select name="status">
+          <option value="">All statuses</option>
+          <option value="lead" {% if status=='lead' %}selected{% endif %}>lead</option>
+          <option value="active" {% if status=='active' %}selected{% endif %}>active</option>
+          <option value="lost" {% if status=='lost' %}selected{% endif %}>lost</option>
+        </select>
+        <button class="btn btn-primary" type="submit">Filter</button>
+        <a class="btn" href="/">Reset</a>
+      </form>
+    </div>
+    <div style="margin-top:10px;">
+      <form method="post" action="/seed">
+        <button class="btn" type="submit">Seed demo data</button>
+      </form>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Quick Actions</h2>
+    <div class="actions">
+      <a class="btn btn-primary" href="/customers/new">Add customer</a>
+      <a class="btn" href="/">Refresh</a>
+    </div>
+    <p class="small" style="margin-top:10px;">
+      Ziel: CRM-Grundfunktionen (CRUD + Filter + DB) demonstrieren.
+    </p>
+  </div>
+</div>
+
+<div class="card">
+  <h2>Customers</h2>
+  {% if customers %}
+  <table class="table">
+    <thead>
+      <tr><th>Name</th><th>Status</th><th>Email</th><th>Phone</th><th>Actions</th></tr>
+    </thead>
+    <tbody>
+      {% for c in customers %}
+      <tr>
+        <td><a href="/customers/{{ c.id }}">{{ c.name }}</a></td>
+        <td>
+          <span class="badge badge-{{ c.status }}">{{ c.status }}</span>
+        </td>
+        <td>{{ c.email or "-" }}</td>
+        <td>{{ c.phone or "-" }}</td>
+        <td class="actions">
+          <a class="btn" href="/customers/{{ c.id }}/edit">Edit</a>
+          <form method="post" action="/customers/{{ c.id }}/delete" onsubmit="return confirm('Delete customer?');">
+            <button class="btn btn-danger" type="submit">Delete</button>
+          </form>
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% else %}
+    <p class="small">No customers yet. Create one.</p>
+  {% endif %}
+</div>
+
+{% endblock %}

@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% block title %}{{ "Edit" if customer else "New" }} Customer - CRM{% endblock %}
+{% block content %}
+
+<div class="card">
+  <h2>{{ "Edit" if customer else "New" }} Customer</h2>
+
+  <form method="post" action="{% if customer %}/customers/{{ customer.id }}/edit{% else %}/customers/new{% endif %}">
+    <div class="form-row">
+      <div>
+        <label>Name *</label>
+        <input name="name" required value="{{ customer.name if customer else "" }}">
+      </div>
+      <div>
+        <label>Status</label>
+        <select name="status">
+          {% set s = customer.status if customer else "lead" %}
+          <option value="lead" {% if s=="lead" %}selected{% endif %}>lead</option>
+          <option value="active" {% if s=="active" %}selected{% endif %}>active</option>
+          <option value="lost" {% if s=="lost" %}selected{% endif %}>lost</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="form-row" style="margin-top:12px;">
+      <div>
+        <label>Email</label>
+        <input name="email" value="{{ customer.email if customer and customer.email else "" }}">
+      </div>
+      <div>
+        <label>Phone</label>
+        <input name="phone" value="{{ customer.phone if customer and customer.phone else "" }}">
+      </div>
+    </div>
+
+    <div style="margin-top:12px;">
+      <label>Notes</label>
+      <textarea name="notes" rows="4">{{ customer.notes if customer and customer.notes else "" }}</textarea>
+    </div>
+
+    <div class="actions" style="margin-top:14px;">
+      <button class="btn btn-primary" type="submit">Save</button>
+      <a class="btn" href="/">Cancel</a>
+    </div>
+  </form>
+</div>
+
+{% endblock %}
